@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Expense Tracker</title>
+
+    <link rel="stylesheet" href="project1.css">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <div class="login-page" id="loginPage">
+
+        <div class="login-box">
+
+            <h1>💰 Expense Tracker</h1>
+
+            <p>
+                Manage Family, Company & Team Expenses
+            </p>
+
+            <div class="input-box">
+
+                <i class="fa fa-user"></i>
+
+                <input id="username"
+                placeholder="Username">
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa fa-lock"></i>
+
+                <input id="password"
+                type="password"
+                placeholder="Password">
+
+            </div>
+
+            <button onclick="login()">
+                Login
+            </button>
+
+            <h3 id="error"></h3>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN APP -->
+
+    <div class="app" id="app">
+
+        <!-- TOP BAR -->
+
+        <div class="top-bar">
+
+            <h1>📊 Dashboard</h1>
+
+            <button onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+        <!-- ENVIRONMENT -->
+
+        <div class="card">
+
+            <h2>Select Environment</h2>
+
+            <select id="environment">
+
+                <option>Family</option>
+
+                <option>Company</option>
+
+                <option>Team</option>
+
+            </select>
+
+        </div>
+
+        <!-- PERSON COUNT -->
+
+        <div class="card">
+
+            <h2>Members</h2>
+
+            <input
+            id="personCount"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Enter Person Count">
+
+            <button onclick="createPersons()">
+                Create Persons
+            </button>
+
+            <div id="salaryContainer"></div>
+
+        </div>
+
+        <!-- TARGET -->
+
+        <div class="card">
+
+            <h2>Target Saving</h2>
+
+            <input
+            id="target"
+            type="number"
+            placeholder="Enter Target Saving">
+
+        </div>
+
+        <!-- ADD EXPENSE -->
+
+        <div class="card">
+
+            <h2>Add Expense</h2>
+
+            <input
+            id="desc"
+            placeholder="Expense Name">
+
+            <select id="category">
+
+                <option>Food</option>
+
+                <option>Rent</option>
+
+                <option>Medicine</option>
+
+                <option>Transport</option>
+
+                <option>Education</option>
+
+                <option>Shopping</option>
+
+                <option>Other</option>
+
+            </select>
+
+            <input
+            id="amount"
+            type="number"
+            placeholder="Amount">
+
+            <button onclick="addExpense()">
+                Add Expense
+            </button>
+
+        </div>
+
+        <!-- EXPENSE LIST -->
+
+        <div class="card">
+
+            <h2>Expense List</h2>
+
+            <ul id="list"></ul>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <button onclick="calculate()">
+                Calculate
+            </button>
+
+            <button onclick="clearAll()">
+                Clear All
+            </button>
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <div class="dashboard">
+
+            <div class="dash-card">
+
+                <h3>Total Income</h3>
+
+                <h2 id="incomeResult">₹0</h2>
+
+            </div>
+
+            <div class="dash-card">
+
+                <h3>Total Expense</h3>
+
+                <h2 id="expenseResult">₹0</h2>
+
+            </div>
+
+            <div class="dash-card">
+
+                <h3>Balance</h3>
+
+                <h2 id="balanceResult">₹0</h2>
+
+            </div>
+
+            <div class="dash-card">
+
+                <h3>Target Status</h3>
+
+                <h2 id="warning">-</h2>
+
+            </div>
+
+        </div>
+
+        <!-- CATEGORY SUMMARY -->
+
+        <div class="card">
+
+            <h2>Category Summary</h2>
+
+            <p id="categorySummary"></p>
+
+        </div>
+
+        <!-- CHART -->
+
+        <div class="card">
+
+            <h2>Expense Chart</h2>
+
+            <canvas id="expenseChart"></canvas>
+
+        </div>
+
+    </div>
+
+<script src="project1.js"></script>
+
+</body>
+</html>
